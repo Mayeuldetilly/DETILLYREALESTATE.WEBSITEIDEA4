@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Relocation Checklist — De Tilly Feature 06</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--black:#080808;--gold:#c8a96e;--orange:#e8622a;--cream:#f4f1eb;--serif:'Cormorant Garamond',serif;--sans:'DM Sans',sans-serif}
+body{font-family:var(--sans);background:var(--cream);color:#1c1c1c}
+.topbar{background:var(--black);padding:.8rem 2rem;display:flex;align-items:center;gap:1rem}
+.back{color:rgba(255,255,255,.45);font-size:12px;text-decoration:none;}.back:hover{color:var(--orange)}
+.topbar-title{color:rgba(255,255,255,.7);font-size:12px;margin-left:auto}
+.topbar-num{font-size:10px;color:rgba(255,255,255,.25);letter-spacing:.1em}
+.page-hero{background:var(--black);padding:3.5rem 2rem 3rem;text-align:center}
+.feat-tag{font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:.8rem;display:flex;align-items:center;justify-content:center;gap:8px}
+.feat-tag::before,.feat-tag::after{content:'';width:20px;height:1px;background:var(--orange)}
+h1{font-family:var(--serif);font-size:clamp(2rem,4vw,3.2rem);font-weight:300;color:#fff;line-height:1.1;margin-bottom:.8rem}
+h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:14px;color:rgba(255,255,255,.4);max-width:480px;margin:0 auto}
+.wrap{max-width:860px;margin:0 auto;padding:0 2rem}
+/* FORM */
+.form-card{background:#fff;border-radius:12px;padding:2.2rem;margin:2rem 0;box-shadow:0 4px 24px rgba(0,0,0,.07)}
+.form-card h2{font-family:var(--serif);font-size:1.5rem;font-weight:400;margin-bottom:.4rem}
+.form-card p{font-size:13px;color:#888;margin-bottom:1.5rem}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-bottom:1.2rem}
+.ff{display:flex;flex-direction:column;gap:5px}
+.ff label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#888}
+.ff input,.ff select{border:1px solid rgba(0,0,0,.12);border-radius:6px;padding:10px 12px;font-size:14px;color:var(--black);background:var(--cream);transition:border-color .2s;font-family:var(--sans)}
+.ff input:focus,.ff select:focus{outline:none;border-color:var(--orange)}
+.gen-btn{background:var(--orange);color:#fff;border:none;padding:12px 28px;border-radius:6px;font-size:13.5px;font-weight:500;cursor:pointer;transition:background .2s;width:100%}
+.gen-btn:hover{background:#f08050}
+/* PROGRESS */
+.overall-progress{background:#fff;border-radius:10px;padding:1.2rem 1.5rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:1.5rem;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.op-text{flex:1}
+.op-title{font-size:13.5px;font-weight:500;margin-bottom:3px}
+.op-sub{font-size:12px;color:#888}
+.op-num{font-family:var(--serif);font-size:1.8rem;color:var(--orange);min-width:60px;text-align:right}
+.op-bar-wrap{width:100%;height:6px;background:rgba(0,0,0,.07);border-radius:3px;overflow:hidden;margin-top:.6rem}
+.op-bar{height:100%;background:linear-gradient(90deg,var(--orange),var(--gold));border-radius:3px;transition:width .4s ease}
+/* TIMELINE */
+#checklist{display:none}
+.phase-block{background:#fff;border-radius:10px;overflow:hidden;margin-bottom:1.2rem;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.phase-header{padding:1.2rem 1.5rem;display:flex;align-items:center;gap:1rem;cursor:pointer;border-bottom:1px solid rgba(0,0,0,.06)}
+.phase-header:hover{background:rgba(0,0,0,.01)}
+.phase-num{width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0}
+.phase-num.done{background:#1a9e60}
+.phase-title{font-weight:500;font-size:14px;flex:1}
+.phase-period{font-size:11.5px;color:var(--orange);font-weight:500}
+.phase-count{font-size:11px;color:#888;min-width:60px;text-align:right}
+.phase-arrow{color:#aaa;transition:transform .2s;font-size:1rem}
+.phase-block.open .phase-arrow{transform:rotate(90deg)}
+.phase-items{display:none;padding:0 1.5rem .8rem}
+.phase-block.open .phase-items{display:block}
+.task-item{display:flex;align-items:flex-start;gap:.8rem;padding:.65rem 0;border-bottom:1px solid rgba(0,0,0,.04)}
+.task-item:last-child{border-bottom:none}
+.task-cb{width:18px;height:18px;border-radius:4px;border:1.5px solid rgba(0,0,0,.18);flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;margin-top:1px}
+.task-cb:hover{border-color:var(--orange)}
+.task-cb.checked{background:var(--orange);border-color:var(--orange);color:#fff}
+.task-text{flex:1}
+.task-title{font-size:13px;font-weight:500;margin-bottom:2px;transition:all .2s}
+.task-item.done .task-title{text-decoration:line-through;color:#aaa}
+.task-sub{font-size:11.5px;color:#888;line-height:1.55}
+.task-badge{font-size:9.5px;font-weight:600;padding:2px 8px;border-radius:20px;display:inline-block;margin-top:3px}
+.tb-urgent{background:rgba(232,98,42,.1);color:var(--orange)}
+.tb-legal{background:rgba(26,95,165,.1);color:#185fa5}
+.tb-detilly{background:rgba(200,169,110,.15);color:#9a7840}
+/* CTA */
+.cta-band{background:var(--orange);border-radius:12px;padding:2rem;text-align:center;margin:1.5rem 0 2rem}
+.cta-band h3{font-family:var(--serif);font-size:1.5rem;font-weight:300;color:#fff;margin-bottom:.4rem}
+.cta-band p{font-size:13px;color:rgba(255,255,255,.75);margin-bottom:1.2rem}
+.cta-band button{background:#fff;color:var(--orange);border:none;padding:11px 24px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;margin:0 .4rem}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="index.html" class="back">← Back</a>
+  <span class="topbar-title">Relocation Checklist Generator</span>
+  <span class="topbar-num">06 / 12</span>
+</div>
+<div class="page-hero">
+  <div class="feat-tag">Feature 06 · Expat Page</div>
+  <h1>Your Personal <em>Relocation Checklist</em></h1>
+  <p class="hero-sub">Enter your move date and family details — get a week-by-week action plan from today until your first day in NYC.</p>
+</div>
+
+<div class="wrap" style="padding-top:2rem">
+  <div class="form-card">
+    <h2>Generate Your Personal Timeline</h2>
+    <p>Tell us about your move and we'll build a personalized checklist covering every step from visas to utilities.</p>
+    <div class="form-grid">
+      <div class="ff"><label>Target Move Date</label><input type="date" id="moveDate" value="2025-09-01"/></div>
+      <div class="ff"><label>Family Situation</label>
+        <select id="familySit">
+          <option value="single">Single professional</option>
+          <option value="couple">Couple, no children</option>
+          <option value="kids-young" selected>Family with young children</option>
+          <option value="kids-school">Family, school-age children</option>
+        </select>
+      </div>
+      <div class="ff"><label>Visa Situation</label>
+        <select id="visaType">
+          <option value="employer">Employer-sponsored visa</option>
+          <option value="self" selected>Self-sponsored / independent</option>
+          <option value="investor">Investor visa (EB-5)</option>
+          <option value="citizen">US citizen / green card</option>
+        </select>
+      </div>
+      <div class="ff"><label>French School Needed</label>
+        <select id="schoolNeed">
+          <option value="no">No</option>
+          <option value="yes-private" selected>Yes — private French school</option>
+          <option value="yes-public">Yes — Carroll School (public)</option>
+        </select>
+      </div>
+    </div>
+    <button class="gen-btn" onclick="generateChecklist()">Generate My Personalized Checklist →</button>
+  </div>
+
+  <div id="checklist">
+    <div class="overall-progress">
+      <div class="op-text">
+        <div class="op-title">Your Relocation Progress</div>
+        <div class="op-sub">Check off tasks as you complete them</div>
+        <div class="op-bar-wrap"><div class="op-bar" id="progressBar" style="width:0%"></div></div>
+      </div>
+      <div class="op-num" id="progressNum">0%</div>
+    </div>
+    <div id="phases"></div>
+    <div class="cta-band">
+      <h3>Don't Navigate This Alone</h3>
+      <p>Our bilingual team has guided 200+ French families through every item on this checklist.</p>
+      <button onclick="alert('Opens contact form in live site')">Book a Free Consultation</button>
+      <button onclick="alert('In live site, exports this checklist as a PDF')" style="background:rgba(255,255,255,.15);color:#fff">Download PDF Checklist</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let tasks=[];
+let checkedIds=new Set();
+
+function generateChecklist(){
+  const moveDate=new Date(document.getElementById('moveDate').value);
+  const family=document.getElementById('familySit').value;
+  const visa=document.getElementById('visaType').value;
+  const school=document.getElementById('schoolNeed').value;
+  const today=new Date();
+  const weeksUntilMove=Math.max(1,Math.round((moveDate-today)/(7*24*3600*1000)));
+
+  // Build task phases
+  const phases=[
+    {id:'now',title:'Start Immediately',period:'As soon as possible',icon:'🚀',tasks:buildNowTasks(visa,school,family)},
+    {id:'early',title:'3–6 Months Before',period:getDateStr(moveDate,-20),icon:'📋',tasks:buildEarlyTasks(visa,school,family)},
+    {id:'mid',title:'1–3 Months Before',period:getDateStr(moveDate,-8),icon:'🏠',tasks:buildMidTasks(visa,school,family)},
+    {id:'close',title:'2–4 Weeks Before',period:getDateStr(moveDate,-3),icon:'📦',tasks:buildCloseTasks(family)},
+    {id:'arrival',title:'Move Week & After',period:'Move-in week',icon:'🗝️',tasks:buildArrivalTasks(family,school)}
+  ];
+
+  tasks=phases.flatMap(p=>p.tasks.map(t=>({...t,phase:p.id})));
+
+  const phasesEl=document.getElementById('phases');
+  phasesEl.innerHTML='';
+  phases.forEach((ph,i)=>{
+    const div=document.createElement('div');
+    div.className='phase-block'+(i===0?' open':'');
+    div.id='phase-'+ph.id;
+    div.innerHTML=`
+    <div class="phase-header" onclick="togglePhase('${ph.id}')">
+      <div class="phase-num" id="phnum-${ph.id}">${i+1}</div>
+      <div>
+        <div class="phase-title">${ph.icon} ${ph.title}</div>
+        <div class="phase-period">${ph.period}</div>
+      </div>
+      <div class="phase-count" id="cnt-${ph.id}">${ph.tasks.length} tasks</div>
+      <div class="phase-arrow">›</div>
+    </div>
+    <div class="phase-items" id="items-${ph.id}">
+      ${ph.tasks.map(t=>`
+      <div class="task-item" id="task-${t.id}" onclick="toggleTask('${t.id}')">
+        <div class="task-cb" id="cb-${t.id}"></div>
+        <div class="task-text">
+          <div class="task-title">${t.title}</div>
+          <div class="task-sub">${t.desc}</div>
+          ${t.badge?`<span class="task-badge tb-${t.badge}">${t.badgeLabel}</span>`:''}
+        </div>
+      </div>`).join('')}
+    </div>`;
+    phasesEl.appendChild(div);
+  });
+
+  document.getElementById('checklist').style.display='block';
+  updateProgress();
+}
+
+function getDateStr(moveDate, weeksBack){
+  const d=new Date(moveDate);
+  d.setDate(d.getDate()+weeksBack*7);
+  return d.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+}
+
+function buildNowTasks(visa,school,family){
+  const t=[
+    {id:'t01',title:"Contact De Tilly Real Estate",desc:"Schedule your free bilingual consultation to discuss neighborhoods, budget, and timeline.",badge:'detilly',badgeLabel:'De Tilly'},
+    {id:'t02',title:"Begin visa / immigration research",desc:"Contact a US immigration attorney (we can refer you to bilingual specialists).",badge:'urgent',badgeLabel:'Urgent'},
+    {id:'t03',title:"Research neighborhoods using our Explorer",desc:"Use the De Tilly Neighborhood Explorer to identify your top 3 candidate areas.",badge:'detilly',badgeLabel:'De Tilly'}
+  ];
+  if(school==='yes-private') t.push({id:'t04',title:"Start French school applications NOW",desc:"Lycée Français waitlists fill 12+ months early. Apply to Treehouse Kids, LFNY immediately.",badge:'urgent',badgeLabel:'Critical — Do Today'});
+  if(visa==='employer') t.push({id:'t05',title:"Request employer to initiate visa sponsorship",desc:"L-1 or H-1B processing takes 3–6 months minimum. Start this process today.",badge:'legal',badgeLabel:'Legal'});
+  return t;
+}
+function buildEarlyTasks(visa,school,family){
+  const t=[
+    {id:'t10',title:"Open a US bank account",desc:"Chase, Citibank, or HSBC allow French residents to open accounts before arriving. Required for lease signing.",badge:'legal',badgeLabel:'Legal'},
+    {id:'t11',title:"Establish US credit history",desc:"Apply for a secured credit card or ask your employer to write a credit guarantee letter.",badge:'urgent',badgeLabel:'Important'},
+    {id:'t12',title:"Begin apartment search with De Tilly",desc:"NYC's best properties go fast. Begin your search 2–4 months before your target move date.",badge:'detilly',badgeLabel:'De Tilly'},
+    {id:'t13',title:"Research NYC health insurance",desc:"US healthcare is unlike France. Compare employer plans vs private options ($500–$1,500/mo for a family).",badge:'urgent',badgeLabel:'Important'},
+    {id:'t14',title:"Research shipping companies",desc:"Get 3 quotes from international movers. Sea freight (6–8 weeks) vs air freight (1–2 weeks)."},
+    {id:'t15',title:"Apostille your French documents",desc:"Birth certificates, marriage certificates, diplomas — all need apostille for US use.",badge:'legal',badgeLabel:'Legal'}
+  ];
+  if(school==='yes-public') t.push({id:'t16',title:"Confirm Carroll School zone address",desc:"Your lease address must be in the PS 58 zone. De Tilly verifies this BEFORE you sign.",badge:'detilly',badgeLabel:'De Tilly'});
+  if(family.includes('kids')) t.push({id:'t17',title:"Gather children's school records in English",desc:"Request official transcripts and have them translated by a certified translator."});
+  return t;
+}
+function buildMidTasks(visa,school,family){
+  const t=[
+    {id:'t20',title:"Sign your NYC lease",desc:"De Tilly will negotiate, review, and explain every clause. Plan for 1st month + security deposit + broker fee.",badge:'detilly',badgeLabel:'De Tilly'},
+    {id:'t21',title:"Apply for Social Security Number (if applicable)",desc:"Required for US employment, banking, and taxes. Bring passport + visa + employment letter."},
+    {id:'t22',title:"Set up US utilities at your new address",desc:"Con Edison (electricity/gas), Spectrum or Verizon (internet) — set up 2 weeks before arrival."},
+    {id:'t23',title:"Register at the French Consulate",desc:"Register your residence at the French Consulate NYC for voting rights and official records.",badge:'legal',badgeLabel:'Legal'},
+    {id:'t24',title:"Arrange international health insurance bridge",desc:"Ensure you have coverage for the gap period between leaving France and starting US coverage."},
+    {id:'t25',title:"Set up mail forwarding in France",desc:"La Poste offers international mail forwarding service. Set it up 4 weeks before your move date."}
+  ];
+  if(family.includes('kids')) t.push({id:'t26',title:"Confirm school enrollment",desc:"Send enrollment confirmation and required documentation to your chosen school."});
+  return t;
+}
+function buildCloseTasks(family){
+  return [
+    {id:'t30',title:"Pack and label boxes by room",desc:"Ship items you won't need immediately by sea freight now. Keep essentials for air shipping."},
+    {id:'t31',title:"Transfer or close French accounts",desc:"Keep one French account active for ongoing French expenses. Transfer main funds to US account."},
+    {id:'t32',title:"Say goodbye to your French apartment",desc:"Organize état des lieux de sortie with your landlord. Ensure you recover your caution (deposit)."},
+    {id:'t33',title:"Inform French authorities of address change",desc:"Update: CAF, impôts, Sécurité Sociale, your bank, insurance, subscriptions."},
+    {id:'t34',title:"Download essential NYC apps",desc:"NYC Subway, Citibike, StreetEasy, OpenTable, Instacart, NYC 311, NYU Langone or urgent care finder."},
+    {id:'t35',title:"Book short-term accommodation",desc:"If your apartment isn't ready, book an Airbnb or extended-stay hotel for the first 2 weeks."}
+  ];
+}
+function buildArrivalTasks(family,school){
+  const t=[
+    {id:'t40',title:"Collect keys and do thorough walkthrough",desc:"Document any existing damage in writing and photos before unpacking anything.",badge:'urgent',badgeLabel:'Do First'},
+    {id:'t41',title:"Set up your US phone plan",desc:"T-Mobile, Verizon, or AT&T. Bring your French phone — most modern phones are unlocked."},
+    {id:'t42',title:"Get a US driver's license",desc:"Schedule NY DMV test within 30 days of arrival. Bring French licence + international permit + proof of address."},
+    {id:'t43',title:"Find your nearest French community spots",desc:"Use De Tilly's French Community Map to discover your neighborhood's French restaurants, bakeries, and events."},
+    {id:'t44',title:"Connect with French parent networks",desc:"Join French Moms NYC, French Morning NYC Facebook groups. Invaluable first-week resources."}
+  ];
+  if(school!=='no') t.push({id:'t45',title:"First day of school orientation",desc:"Most NYC schools have an orientation for new international students. Confirm date and what to bring."});
+  return t;
+}
+
+function toggleTask(id){
+  const item=document.getElementById('task-'+id);
+  const cb=document.getElementById('cb-'+id);
+  if(checkedIds.has(id)){checkedIds.delete(id);item.classList.remove('done');cb.classList.remove('checked');cb.textContent='';}
+  else{checkedIds.add(id);item.classList.add('done');cb.classList.add('checked');cb.textContent='✓';}
+  updateProgress();
+}
+
+function togglePhase(id){
+  const block=document.getElementById('phase-'+id);
+  block.classList.toggle('open');
+}
+
+function updateProgress(){
+  const total=tasks.length;
+  const done=checkedIds.size;
+  const pct=total>0?Math.round(done/total*100):0;
+  document.getElementById('progressBar').style.width=pct+'%';
+  document.getElementById('progressNum').textContent=pct+'%';
+}
+</script>
+</body>
+</html>
